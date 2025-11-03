@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfumería</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">Perfumería</div>
+      <div class="tools">
+        <input type="search" id="search" class="input" placeholder="Buscar perfume, marca o notas" />
+        <button id="cartBtn" class="btn btn--primary">
+          Carrito <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <aside class="filters">
+      <h2 class="filters__title">Filtros</h2>
+      <label class="label">Categoría</label>
+      <select id="category" class="select">
+        <option value="">Todas</option>
+        <option value="Mujer">Mujer</option>
+        <option value="Hombre">Hombre</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+
+      <div class="price">
+        <label class="label">Precio máx: $<span id="priceValue">250</span></label>
+        <input id="price" type="range" min="20" max="250" step="5" value="250" />
+      </div>
+
+      <label class="label">Ordenar por</label>
+      <select id="sort" class="select">
+        <option value="">Relevancia</option>
+        <option value="price_asc">Precio: menor a mayor</option>
+        <option value="price_desc">Precio: mayor a menor</option>
+        <option value="rating_desc">Mejor valorados</option>
+        <option value="name_asc">Nombre A-Z</option>
+      </select>
+
+      <button id="clearFilters" class="btn btn--ghost" style="margin-top: 12px;">Limpiar filtros</button>
+    </aside>
+
+    <section class="content">
+      <div id="resultsMeta" class="results-meta"></div>
+      <div id="products" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="cartPanel" class="cart">
+    <div class="cart__header">
+      <h3>Tu carrito</h3>
+      <button id="closeCart" class="icon-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="cartItems" class="cart__items"></div>
+    <div class="cart__footer">
+      <div class="cart__total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button id="checkout" class="btn btn--primary">Finalizar compra</button>
+    </div>
+  </div>
+  <div id="cartBackdrop" class="backdrop"></div>
+
+  <div id="productModal" class="modal">
+    <button id="modalClose" class="icon-btn modal__close" aria-label="Cerrar">✕</button>
+    <div class="modal__body">
+      <div class="modal__media">
+        <img id="modalImg" alt="" />
+      </div>
+      <div class="modal__info">
+        <h3 id="modalName"></h3>
+        <div class="modal__meta">
+          <span id="modalBrand"></span>
+          <span id="modalRating"></span>
+        </div>
+        <div id="modalTags" class="card__tags"></div>
+        <div id="modalPrice" class="modal__price"></div>
+        <div class="modal__section">
+          <h4>Características</h4>
+          <ul id="modalChars" class="list"></ul>
+        </div>
+        <div class="modal__section">
+          <h4>Época y uso</h4>
+          <p id="modalUsage" class="text"></p>
+        </div>
+        <div class="modal__section">
+          <h4>Sugerencias</h4>
+          <p id="modalSuggestions" class="text"></p>
+        </div>
+        <div class="modal__actions">
+          <button id="modalAdd" class="btn btn--primary">Añadir al carrito</button>
+          <a id="modalWhatsapp" class="btn btn--ghost" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Perfumería. Todos los derechos reservados.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
